@@ -1,28 +1,177 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 func addClothing() {
-	// TODO: implementasi tambah pakaian
-	fmt.Println("Fitur tambah pakaian belum siap")
+	fmt.Println("\n=== TAMBAH PAKAIAN ===")
+
+	name := inputString("Nama pakaian: ")
+	category := inputString("Kategori: ")
+	color := inputString("Warna: ")
+	formality := inputInt("Tingkat formalitas (1-5): ")
+	weather := inputString("Cocok untuk cuaca (panas/hujan/semua): ")
+	description := inputString("Deskripsi: ")
+
+	newClothing := Clothing{
+		ID:          nextID,
+		Name:        name,
+		Category:    category,
+		Color:       color,
+		Formality:   formality,
+		WeatherFit:  weather,
+		Description: description,
+	}
+
+	clothings = append(clothings, newClothing)
+	nextID++
+
+	fmt.Println("Pakaian berhasil ditambahkan.")
+}
+
+func editClothing() {
+	fmt.Println("\n=== EDIT PAKAIAN ===")
+
+	id := inputInt("Masukkan ID pakaian yang ingin diubah: ")
+
+	for i := 0; i < len(clothings); i++ {
+
+		if clothings[i].ID == id {
+
+			fmt.Println("Data ditemukan:")
+			fmt.Printf("Nama Saat Ini      : %s\n", clothings[i].Name)
+			fmt.Printf("Kategori Saat Ini  : %s\n", clothings[i].Category)
+			fmt.Printf("Warna Saat Ini     : %s\n", clothings[i].Color)
+			fmt.Printf("Formalitas Saat Ini: %d\n", clothings[i].Formality)
+			fmt.Printf("Cuaca Saat Ini     : %s\n", clothings[i].WeatherFit)
+			fmt.Printf("Deskripsi Saat Ini : %s\n", clothings[i].Description)
+
+			fmt.Println("\nMasukkan data baru:")
+
+			clothings[i].Name = inputString("Nama: ")
+			clothings[i].Category = inputString("Kategori: ")
+			clothings[i].Color = inputString("Warna: ")
+			clothings[i].Formality = inputInt("Formalitas (1-5): ")
+			clothings[i].WeatherFit = inputString("Cuaca: ")
+			clothings[i].Description = inputString("Deskripsi: ")
+
+			fmt.Println("Data berhasil diubah.")
+			return
+		}
+	}
+
+	fmt.Println("ID tidak ditemukan.")
 }
 
 func deleteClothing() {
-	// TODO: implementasi hapus pakaian
-	fmt.Println("Fitur hapus pakaian belum siap")
+	fmt.Println("\n=== HAPUS PAKAIAN ===")
+
+	id := inputInt("Masukkan ID pakaian yang ingin dihapus: ")
+
+	for i := 0; i < len(clothings); i++ {
+
+		if clothings[i].ID == id {
+
+			clothings = append(
+				clothings[:i],
+				clothings[i+1:]...,
+			)
+
+			fmt.Println("Pakaian berhasil dihapus.")
+			return
+		}
+	}
+
+	fmt.Println("ID tidak ditemukan.")
 }
 
 func addCategory() {
-	// TODO: implementasi tambah kategori
-	fmt.Println("Fitur tambah kategori belum siap")
+	fmt.Println("\n=== TAMBAH KATEGORI ===")
+
+	name := inputString("Nama kategori: ")
+
+	if name == "" {
+		fmt.Println("Kategori tidak boleh kosong.")
+		return
+	}
+
+	for _, c := range categories {
+		if strings.EqualFold(c, name) {
+			fmt.Println("Kategori sudah ada.")
+			return
+		}
+	}
+
+	categories = append(categories, name)
+
+	fmt.Println("Kategori berhasil ditambahkan.")
 }
 
 func deleteCategory() {
-	// TODO: implementasi hapus kategori
-	fmt.Println("Fitur hapus kategori belum siap")
+	fmt.Println("\n=== HAPUS KATEGORI ===")
+
+	name := inputString("Nama kategori yang ingin dihapus: ")
+
+	for i := 0; i < len(categories); i++ {
+
+		if strings.EqualFold(categories[i], name) {
+
+			categories = append(
+				categories[:i],
+				categories[i+1:]...,
+			)
+
+			fmt.Println("Kategori berhasil dihapus.")
+			return
+		}
+	}
+
+	fmt.Println("Kategori tidak ditemukan.")
+}
+
+func showCategories() {
+	fmt.Println("\n=== DAFTAR KATEGORI ===")
+
+	if len(categories) == 0 {
+		fmt.Println("Belum ada kategori.")
+		return
+	}
+
+	for i, c := range categories {
+		fmt.Printf("%d. %s\n", i+1, c)
+	}
 }
 
 func manageCategory() {
-	// TODO: sub-menu untuk kelola kategori
-	fmt.Println("Fitur kelola kategori belum siap")
+
+	for {
+
+		fmt.Println("\n=== KELOLA KATEGORI ===")
+		fmt.Println("1. Lihat Kategori")
+		fmt.Println("2. Tambah Kategori")
+		fmt.Println("3. Hapus Kategori")
+		fmt.Println("0. Kembali")
+
+		choice := inputString("Pilih menu: ")
+
+		switch choice {
+
+		case "1":
+			showCategories()
+
+		case "2":
+			addCategory()
+
+		case "3":
+			deleteCategory()
+
+		case "0":
+			return
+
+		default:
+			fmt.Println("Pilihan tidak valid.")
+		}
+	}
 }
