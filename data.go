@@ -1,5 +1,13 @@
 package main
 
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
 func initSeedData() {
 
 	categories = []string{
@@ -12,8 +20,6 @@ func initSeedData() {
 	}
 
 	seedClothings := []Clothing{
-
-		// ATASAN
 		{
 			ID:          1,
 			Name:        "Kemeja Putih",
@@ -41,8 +47,6 @@ func initSeedData() {
 			WeatherFit:  "semua",
 			Description: "Polo shirt semi formal",
 		},
-
-		// BAWAHAN
 		{
 			ID:          4,
 			Name:        "Celana Jeans",
@@ -63,17 +67,6 @@ func initSeedData() {
 		},
 		{
 			ID:          6,
-			Name:        "Celana Pendek",
-			Category:    "Bawahan",
-			Color:       "Hitam",
-			Formality:   1,
-			WeatherFit:  "panas",
-			Description: "Celana pendek santai",
-		},
-
-		// ALAS KAKI
-		{
-			ID:          7,
 			Name:        "Sepatu Sneakers",
 			Category:    "Alas Kaki",
 			Color:       "Putih",
@@ -81,89 +74,100 @@ func initSeedData() {
 			WeatherFit:  "semua",
 			Description: "Sneakers kasual",
 		},
-		{
-			ID:          8,
-			Name:        "Pantofel Hitam",
-			Category:    "Alas Kaki",
-			Color:       "Hitam",
-			Formality:   5,
-			WeatherFit:  "semua",
-			Description: "Sepatu formal",
-		},
-		{
-			ID:          9,
-			Name:        "Sandal",
-			Category:    "Alas Kaki",
-			Color:       "Coklat",
-			Formality:   1,
-			WeatherFit:  "panas",
-			Description: "Sandal santai",
-		},
-
-		// AKSESORIS
-		{
-			ID:          10,
-			Name:        "Jam Tangan",
-			Category:    "Aksesoris",
-			Color:       "Hitam",
-			Formality:   3,
-			WeatherFit:  "semua",
-			Description: "Jam tangan kasual",
-		},
-		{
-			ID:          11,
-			Name:        "Dasi",
-			Category:    "Aksesoris",
-			Color:       "Merah",
-			Formality:   5,
-			WeatherFit:  "semua",
-			Description: "Dasi formal",
-		},
-		{
-			ID:          12,
-			Name:        "Topi",
-			Category:    "Aksesoris",
-			Color:       "Hitam",
-			Formality:   1,
-			WeatherFit:  "panas",
-			Description: "Topi santai",
-		},
-
-		// OUTER
-		{
-			ID:          13,
-			Name:        "Jaket Hujan",
-			Category:    "Outer",
-			Color:       "Biru",
-			Formality:   1,
-			WeatherFit:  "hujan",
-			Description: "Jaket anti air",
-		},
-		{
-			ID:          14,
-			Name:        "Blazer",
-			Category:    "Outer",
-			Color:       "Hitam",
-			Formality:   5,
-			WeatherFit:  "semua",
-			Description: "Blazer formal",
-		},
-
-		// DRESS
-		{
-			ID:          15,
-			Name:        "Dress Floral",
-			Category:    "Dress",
-			Color:       "Pink",
-			Formality:   3,
-			WeatherFit:  "semua",
-			Description: "Dress kasual wanita",
-		},
 	}
 
 	clothings = append(clothings, seedClothings...)
-
 	nextID = len(clothings) + 1
+}
+
+func saveData() {
+
+	file, err := os.Create("data_pakaian.txt")
+
+	if err != nil {
+		fmt.Println("Gagal menyimpan data")
+		return
+	}
+
+	defer file.Close()
+
+	for _, c := range clothings {
+
+		line := fmt.Sprintf(
+			"%d|%s|%s|%s|%d|%s|%s\n",
+			c.ID,
+			c.Name,
+			c.Category,
+			c.Color,
+			c.Formality,
+			c.WeatherFit,
+			c.Description,
+		)
+
+		file.WriteString(line)
+	}
+}
+
+func loadData() {
+
+	file, err := os.Open("data_pakaian.txt")
+
+	if err != nil {
+
+		initSeedData()
+		saveData()
+		return
+	}
+
+	defer file.Close()
+
+	clothings = nil
+
+	scanner := bufio.NewScanner(file)
+
+	maxID := 0
+
+	for scanner.Scan() {
+
+		line := scanner.Text()
+
+		data := strings.Split(line, "|")
+
+		if len(data) != 7 {
+			continue
+		}
+
+		id, _ := strconv.Atoi(data[0])
+
+		formality, _ := strconv.Atoi(data[4])
+
+		item := Clothing{
+			ID:          id,
+			Name:        data[1],
+			Category:    data[2],
+			Color:       data[3],
+			Formality:   formality,
+			WeatherFit:  data[5],
+			Description: data[6],
+		}
+
+		clothings = append(clothings, item)
+
+		if id > maxID {
+			maxID = id
+		}
+	}
+
+	nextID = maxID + 1
+
+	categories = []string{
+		"Atasan",
+		"Bawahan",
+		"Alas Kaki",
+		"Aksesoris",
+		"Outer",
+		"Dress",
+	}
 }
 
 func abs(x int) int {

@@ -30,7 +30,7 @@ var categories []string
 var nextID = 1
 
 func main() {
-	initSeedData()
+	loadData()
 
 	fmt.Println("OOTD Planner - Progress Awal")
 
