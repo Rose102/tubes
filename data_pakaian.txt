@@ -1,6 +1,10 @@
-1|Kemeja Putih|Atasan|Putih|5|semua|Kemeja formal kerja
 2|Kaos Hitam|Atasan|Hitam|1|panas|Kaos kasual harian
 3|Polo Shirt Navy|Atasan|Biru|3|semua|Polo shirt semi formal
 4|Celana Jeans|Bawahan|Biru|2|semua|Jeans regular fit
 5|Celana Chino|Bawahan|Cream|4|semua|Chino semi formal
 6|Sepatu Sneakers|Alas Kaki|Putih|2|semua|Sneakers kasual
+7|hehe|atasan|merah|3|hujan|hujananin kang
+8|Ijar|atasan|hitam|4|semua|semuaa
+9|satria|daleman|hijau|4|panas|panasin
+10|pakaian adat|atasan|hitam|5|semua|pakaian adata
+11|baju raymundus|atasan|merah|1|semua|hai

@@ -1,72 +1,72 @@
-package main
+	package main
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
-)
+	import (
+		"bufio"
+		"fmt"
+		"os"
+		"strconv"
+		"strings"
+	)
 
-func inputString(prompt string) string {
+	func inputString(prompt string) string {
 
-	reader := bufio.NewReader(os.Stdin)
+		reader := bufio.NewReader(os.Stdin)
 
-	fmt.Print(prompt)
+		fmt.Print(prompt)
 
-	text, _ := reader.ReadString('\n')
+		text, _ := reader.ReadString('\n')
 
-	return strings.TrimSpace(text)
-}
-
-func inputInt(prompt string) int {
-
-	for {
-
-		input := inputString(prompt)
-
-		number, err := strconv.Atoi(input)
-
-		if err != nil {
-			fmt.Println("Input harus angka.")
-			continue
-		}
-
-		return number
+		return strings.TrimSpace(text)
 	}
-}
 
-func inputFormality(prompt string) int {
+	func inputInt(prompt string) int {
 
-	for {
+		for {
 
-		value := inputInt(prompt)
+			input := inputString(prompt)
 
-		if value >= 1 && value <= 5 {
-			return value
-		}
+			number, err := strconv.Atoi(input)
 
-		fmt.Println("Formalitas harus 1-5.")
-	}
-}
+			if err != nil {
+				fmt.Println("Input harus angka.")
+				continue
+			}
 
-func containsCategory(category string) bool {
-
-	for _, c := range categories {
-
-		if strings.EqualFold(c, category) {
-			return true
+			return number
 		}
 	}
 
-	return false
-}
+	func inputFormality(prompt string) int {
 
-func isValidWeather(weather string) bool {
+		for {
 
-	weather = strings.ToLower(weather)
+			value := inputInt(prompt)
 
-	return weather == "panas" ||
-		weather == "hujan" ||
-		weather == "semua"
-}
+			if value >= 1 && value <= 5 {
+				return value
+			}
+
+			fmt.Println("Formalitas harus 1-5.")
+		}
+	}
+
+	func containsCategory(category string) bool {
+
+		for _, c := range categories {
+
+			if strings.EqualFold(c, category) {
+				return true
+			}
+		}
+
+		return false
+	}
+
+	func isValidWeather(weather string) bool {
+
+		weather = strings.ToLower(weather)
+
+		return weather == "panas" ||
+			weather == "hujan" ||
+			weather == "semua"
+	}
