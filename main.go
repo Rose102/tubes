@@ -30,44 +30,72 @@ var categories []string
 var nextID = 1
 
 func main() {
+
+	// Load data dari file txt
 	loadData()
 
-	fmt.Println("OOTD Planner - Progress Awal")
+	fmt.Println("===================================")
+	fmt.Println("      OOTD PLANNER SYSTEM")
+	fmt.Println("===================================")
 
 	for {
+
 		printMainMenu()
 
 		reader := bufio.NewReader(os.Stdin)
+
 		input, _ := reader.ReadString('\n')
+
 		input = strings.TrimSpace(input)
 
 		switch input {
+
 		case "1":
 			printClothingTable(clothings)
+
 		case "2":
 			addClothing()
+
 		case "3":
-			deleteClothing()
+			editClothing()
+
 		case "4":
-			manageCategory()
+			deleteClothing()
+
 		case "5":
-			menuSearchByColor()
+			manageCategory()
+
 		case "6":
-			menuSearchByCategory()
+			menuSearchByColor()
+
 		case "7":
-			menuSelectionSort()
+			menuSearchByCategory()
+
 		case "8":
-			menuInsertionSort()
+			menuSelectionSort()
+
 		case "9":
-			menuGenerateOutfits()
+			menuInsertionSort()
+
 		case "10":
+			menuGenerateOutfits()
+
+		case "11":
 			menuRecommendation()
+
 		case "0":
-			fmt.Println("Terima kasih!")
+
+			fmt.Println("\nMenyimpan data...")
+
+			saveData()
+
+			fmt.Println("Terima kasih telah menggunakan OOTD Planner.")
 			return
+
 		default:
-			fmt.Println("Pilihan tidak valid")
+			fmt.Println("Pilihan tidak valid.")
 		}
+
 		pause()
 	}
 }

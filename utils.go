@@ -14,11 +14,7 @@ func inputString(prompt string) string {
 
 	fmt.Print(prompt)
 
-	text, err := reader.ReadString('\n')
-
-	if err != nil {
-		return ""
-	}
+	text, _ := reader.ReadString('\n')
 
 	return strings.TrimSpace(text)
 }
@@ -32,8 +28,7 @@ func inputInt(prompt string) int {
 		number, err := strconv.Atoi(input)
 
 		if err != nil {
-
-			fmt.Println("Input harus berupa angka.")
+			fmt.Println("Input harus angka.")
 			continue
 		}
 
@@ -51,15 +46,8 @@ func inputFormality(prompt string) int {
 			return value
 		}
 
-		fmt.Println("Formalitas harus antara 1 sampai 5.")
+		fmt.Println("Formalitas harus 1-5.")
 	}
-}
-
-func pressEnter() {
-
-	fmt.Print("\nTekan ENTER untuk melanjutkan...")
-
-	bufio.NewReader(os.Stdin).ReadString('\n')
 }
 
 func containsCategory(category string) bool {
@@ -81,9 +69,4 @@ func isValidWeather(weather string) bool {
 	return weather == "panas" ||
 		weather == "hujan" ||
 		weather == "semua"
-}
-
-func printLine() {
-
-	fmt.Println("==============================================================")
 }

@@ -6,13 +6,31 @@ import (
 )
 
 func addClothing() {
+
 	fmt.Println("\n=== TAMBAH PAKAIAN ===")
 
 	name := inputString("Nama pakaian: ")
+
 	category := inputString("Kategori: ")
+
+	if !containsCategory(category) {
+		fmt.Println("Kategori tidak tersedia.")
+		return
+	}
+
 	color := inputString("Warna: ")
-	formality := inputInt("Tingkat formalitas (1-5): ")
-	weather := inputString("Cocok untuk cuaca (panas/hujan/semua): ")
+
+	formality := inputFormality("Tingkat formalitas (1-5): ")
+
+	weather := inputString(
+		"Cocok untuk cuaca (panas/hujan/semua): ",
+	)
+
+	if !isValidWeather(weather) {
+		fmt.Println("Cuaca tidak valid.")
+		return
+	}
+
 	description := inputString("Deskripsi: ")
 
 	newClothing := Clothing{
@@ -26,12 +44,16 @@ func addClothing() {
 	}
 
 	clothings = append(clothings, newClothing)
+
 	nextID++
+
+	saveData()
 
 	fmt.Println("Pakaian berhasil ditambahkan.")
 }
 
 func editClothing() {
+
 	fmt.Println("\n=== EDIT PAKAIAN ===")
 
 	id := inputInt("Masukkan ID pakaian yang ingin diubah: ")
@@ -40,7 +62,7 @@ func editClothing() {
 
 		if clothings[i].ID == id {
 
-			fmt.Println("Data ditemukan:")
+			fmt.Println("\nData ditemukan:")
 			fmt.Printf("Nama Saat Ini      : %s\n", clothings[i].Name)
 			fmt.Printf("Kategori Saat Ini  : %s\n", clothings[i].Category)
 			fmt.Printf("Warna Saat Ini     : %s\n", clothings[i].Color)
@@ -50,12 +72,40 @@ func editClothing() {
 
 			fmt.Println("\nMasukkan data baru:")
 
-			clothings[i].Name = inputString("Nama: ")
-			clothings[i].Category = inputString("Kategori: ")
-			clothings[i].Color = inputString("Warna: ")
-			clothings[i].Formality = inputInt("Formalitas (1-5): ")
-			clothings[i].WeatherFit = inputString("Cuaca: ")
-			clothings[i].Description = inputString("Deskripsi: ")
+			name := inputString("Nama: ")
+
+			category := inputString("Kategori: ")
+
+			if !containsCategory(category) {
+				fmt.Println("Kategori tidak tersedia.")
+				return
+			}
+
+			color := inputString("Warna: ")
+
+			formality := inputFormality(
+				"Formalitas (1-5): ",
+			)
+
+			weather := inputString(
+				"Cuaca (panas/hujan/semua): ",
+			)
+
+			if !isValidWeather(weather) {
+				fmt.Println("Cuaca tidak valid.")
+				return
+			}
+
+			description := inputString("Deskripsi: ")
+
+			clothings[i].Name = name
+			clothings[i].Category = category
+			clothings[i].Color = color
+			clothings[i].Formality = formality
+			clothings[i].WeatherFit = weather
+			clothings[i].Description = description
+
+			saveData()
 
 			fmt.Println("Data berhasil diubah.")
 			return
@@ -66,9 +116,12 @@ func editClothing() {
 }
 
 func deleteClothing() {
+
 	fmt.Println("\n=== HAPUS PAKAIAN ===")
 
-	id := inputInt("Masukkan ID pakaian yang ingin dihapus: ")
+	id := inputInt(
+		"Masukkan ID pakaian yang ingin dihapus: ",
+	)
 
 	for i := 0; i < len(clothings); i++ {
 
@@ -79,6 +132,8 @@ func deleteClothing() {
 				clothings[i+1:]...,
 			)
 
+			saveData()
+
 			fmt.Println("Pakaian berhasil dihapus.")
 			return
 		}
@@ -88,6 +143,7 @@ func deleteClothing() {
 }
 
 func addCategory() {
+
 	fmt.Println("\n=== TAMBAH KATEGORI ===")
 
 	name := inputString("Nama kategori: ")
@@ -98,6 +154,7 @@ func addCategory() {
 	}
 
 	for _, c := range categories {
+
 		if strings.EqualFold(c, name) {
 			fmt.Println("Kategori sudah ada.")
 			return
@@ -110,9 +167,12 @@ func addCategory() {
 }
 
 func deleteCategory() {
+
 	fmt.Println("\n=== HAPUS KATEGORI ===")
 
-	name := inputString("Nama kategori yang ingin dihapus: ")
+	name := inputString(
+		"Nama kategori yang ingin dihapus: ",
+	)
 
 	for i := 0; i < len(categories); i++ {
 
@@ -132,6 +192,7 @@ func deleteCategory() {
 }
 
 func showCategories() {
+
 	fmt.Println("\n=== DAFTAR KATEGORI ===")
 
 	if len(categories) == 0 {
@@ -140,6 +201,7 @@ func showCategories() {
 	}
 
 	for i, c := range categories {
+
 		fmt.Printf("%d. %s\n", i+1, c)
 	}
 }
